@@ -1,0 +1,448 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========================================
+   Animated Grid Background
+   ======================================== */
+
+.hero-animated-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Square grid — animated diagonal movement */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 149, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 149, 0, 0.07) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 50px 50px;
+  }
+}
+
+/* ========================================
+   Sweeping horizontal lines
+   ======================================== */
+
+.hero-lines-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-line-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100px;
+}
+
+.hero-line-track {
+  width: 100%;
+  height: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-line-glow {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      #ff9500 20%,
+      #ffd700 50%,
+      #ff9500 80%,
+      transparent 100%);
+  animation: lineMove 4s linear infinite;
+}
+
+.hero-line-reverse {
+  animation-direction: reverse;
+  animation-delay: 2s;
+}
+
+@keyframes lineMove {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ========================================
+   Vertical glow lines — framing content
+   ======================================== */
+
+.hero-vlines-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-vline-wrapper {
+  position: absolute;
+  height: 100%;
+  width: 100px;
+}
+
+.hero-vline-left {
+  left: 20%;
+}
+
+.hero-vline-right {
+  right: 20%;
+}
+
+.hero-vline-track {
+  height: 100%;
+  width: 2px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.hero-vline-glow {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      #ff9500 20%,
+      #ffd700 50%,
+      #ff9500 80%,
+      transparent 100%);
+  animation: vlineMove 5s linear infinite;
+}
+
+.hero-vline-reverse {
+  animation-direction: reverse;
+  animation-delay: 2.5s;
+}
+
+@keyframes vlineMove {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ========================================
+   Corner SVG lines
+   ======================================== */
+
+.hero-corner-lines {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 100px;
+  z-index: 5;
+}
+
+.hero-corner-svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120px;
+  height: 60px;
+  animation: cornerLineAnimation 6s linear infinite;
+}
+
+.hero-corner-left {
+  left: -150px;
+}
+
+.hero-corner-right {
+  right: -150px;
+  transform: translateY(-50%) scaleX(-1);
+  animation-delay: 3s;
+}
+
+@keyframes cornerLineAnimation {
+  0% {
+    stroke-dashoffset: 0;
+  }
+
+  25% {
+    stroke-dashoffset: 100;
+  }
+
+  50% {
+    stroke-dashoffset: 200;
+  }
+
+  75% {
+    stroke-dashoffset: 300;
+  }
+
+  100% {
+    stroke-dashoffset: 400;
+  }
+}
+
+/* ========================================
+   Bottom fade — smooth transition to black
+   ======================================== */
+
+.hero-bg-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent 0%, #0a0a0a 100%);
+  z-index: 6;
+}
+
+/* Hide corner lines on mobile */
+@media (max-width: 768px) {
+  .hero-corner-lines {
+    display: none;
+  }
+}
+
+/* ========================================
+   Hero layout
+   ======================================== */
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  position: relative;
+  z-index: 10;
+}
+
+/* Left content */
+.hero-content {
+  text-align: center;
+  padding: 10rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 750px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--grid-line);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  margin-bottom: 0.5rem;
+}
+
+.hero-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.hero-title {
+  margin-bottom: 1.5rem;
+  line-height: 1.05;
+}
+
+.hero-title .highlight {
+  color: var(--orange);
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: var(--white-muted);
+  max-width: 550px;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+/* Stats bar */
+.hero-stats {
+  display: flex;
+  margin-top: 2rem;
+  width: calc(100% + 4rem);
+  margin-left: -2rem;
+  padding: 0 2rem;
+  border-top: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.hero-stat {
+  flex: 1;
+  padding: 1.25rem 0;
+  text-align: left;
+}
+
+.hero-stat+.hero-stat {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--grid-line);
+}
+
+.hero-stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: -0.02em;
+}
+
+.hero-stat-label {
+  font-size: 0.7rem;
+  color: var(--white-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.25rem;
+}
+
+/* Right side — Spline 3D */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0 2rem 2rem;
+}
+
+.hero-spline-container {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-spline-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-content {
+    padding: 8rem 1.5rem 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 7rem 1rem 2rem;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .hero-stats {
+    width: calc(100% + 2rem);
+    margin-left: -1rem;
+    padding: 0 1rem;
+  }
+
+  .hero-stat {
+    padding: 1rem 0;
+  }
+
+  .hero-stat-value {
+    font-size: 1.35rem;
+  }
+
+  .hero-stat-label {
+    font-size: 0.65rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding: 6rem 0.5rem 2rem;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+  }
+
+  .hero-stat+.hero-stat {
+    padding-left: 0;
+    padding-top: 0.75rem;
+    border-left: none;
+    border-top: 1px solid var(--grid-line);
+  }
+}

@@ -1,0 +1,19 @@
+/* ========================================
+   Dot Background — Canvas-based
+   ======================================== */
+
+.dot-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    background-color: #0a0a0a;
+    overflow: hidden;
+}
+
+.dot-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}

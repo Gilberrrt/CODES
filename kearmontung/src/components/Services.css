@@ -1,0 +1,268 @@
+.services {
+    padding: 6rem 0;
+    position: relative;
+}
+
+.services-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.services-header h2 {
+    margin-bottom: 1rem;
+}
+
+.services-header p {
+    font-size: 1.05rem;
+}
+
+/* Clean 2x2 grid — no extra divider elements */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--grid-line);
+}
+
+.service-card {
+    padding: 2.5rem;
+    background: transparent;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid var(--grid-line);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 107, 0, 0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.service-card:hover {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--grid-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    transition: border-color 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    border-color: rgba(255, 107, 0, 0.3);
+}
+
+.service-icon svg {
+    width: 22px;
+    height: 22px;
+    color: var(--orange);
+}
+
+.service-card h3 {
+    margin-bottom: 0.75rem;
+    color: var(--white);
+    transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+    color: var(--orange);
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: var(--white-muted);
+    line-height: 1.7;
+}
+
+.service-number {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* ─── Locked Card ───────────────────────────────── */
+.service-card--locked {
+    cursor: default;
+}
+
+.service-card--locked .service-icon {
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.service-card--locked .service-icon svg {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.service-card--locked h3,
+.service-card--locked p {
+    opacity: 0.25;
+}
+
+.service-card--locked:hover::before {
+    opacity: 0;
+}
+
+.service-card--locked:hover {
+    background: transparent;
+}
+
+.service-card--locked:hover h3 {
+    color: var(--white);
+}
+
+.service-card--locked:hover .service-icon {
+    border-color: var(--grid-line);
+}
+
+/* ─── Orbiting Text ─────────────────────────────── */
+.locked-orbit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.service-card--locked:hover .locked-orbit {
+    opacity: 1;
+}
+
+/* Shared marquee strip styles */
+.locked-orbit-edge {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--orange);
+    opacity: 0.7;
+}
+
+/* Top edge — scrolls right */
+.locked-orbit-top {
+    top: 6px;
+    left: 0;
+    animation: marqueeRight 6s linear infinite;
+}
+
+/* Bottom edge — scrolls left */
+.locked-orbit-bottom {
+    bottom: 6px;
+    right: 0;
+    animation: marqueeLeft 6s linear infinite;
+}
+
+/* Left edge — scrolls up */
+.locked-orbit-left {
+    top: 50%;
+    left: -60px;
+    transform-origin: center center;
+    transform: rotate(-90deg);
+    animation: marqueeUp 6s linear infinite;
+}
+
+/* Right edge — scrolls down */
+.locked-orbit-right {
+    top: 50%;
+    right: -60px;
+    transform-origin: center center;
+    transform: rotate(90deg);
+    animation: marqueeDown 6s linear infinite;
+}
+
+@keyframes marqueeRight {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes marqueeLeft {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes marqueeUp {
+    0% {
+        transform: rotate(-90deg) translateX(-100%);
+    }
+
+    100% {
+        transform: rotate(-90deg) translateX(100%);
+    }
+}
+
+@keyframes marqueeDown {
+    0% {
+        transform: rotate(90deg) translateX(-100%);
+    }
+
+    100% {
+        transform: rotate(90deg) translateX(100%);
+    }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .services {
+        padding: 4rem 0;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .services-header p {
+        font-size: 0.9rem;
+    }
+
+    .service-card {
+        padding: 1.5rem;
+    }
+}

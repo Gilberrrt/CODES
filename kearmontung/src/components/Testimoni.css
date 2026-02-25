@@ -1,0 +1,164 @@
+.testimoni {
+    padding: 6rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+
+.testimoni-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.testimoni-header h2 {
+    margin-bottom: 1rem;
+}
+
+.testimoni-header p {
+    font-size: 1.05rem;
+}
+
+/* ========================================
+   Marquee
+   ======================================== */
+
+.testimoni-marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.marquee-row {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Edge fades — to black */
+.marquee-fade {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marquee-fade-left {
+    left: 0;
+    background: linear-gradient(to right, #0a0a0a, transparent);
+}
+
+.marquee-fade-right {
+    right: 0;
+    background: linear-gradient(to left, #0a0a0a, transparent);
+}
+
+/* Track */
+.marquee-track {
+    display: flex;
+    min-width: 200%;
+    animation: marqueeScroll 30s linear infinite;
+}
+
+.marquee-reverse {
+    animation-direction: reverse;
+}
+
+@keyframes marqueeScroll {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.testi-card {
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin: 0 0.75rem;
+    width: 290px;
+    flex-shrink: 0;
+    background: var(--black-card);
+    border: 1px solid var(--grid-line);
+    transition: all 0.3s ease;
+}
+
+/* .testi-card:hover {
+    border-color: rgba(255, 107, 0, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 107, 0, 0.06);
+} */
+
+.testi-card-header {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.testi-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testi-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.testi-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.testi-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    margin: 0;
+}
+
+.verify-icon {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.testi-handle {
+    font-size: 0.75rem;
+    color: var(--white-muted);
+}
+
+.testi-review {
+    font-size: 0.85rem;
+    color: var(--white-dim);
+    line-height: 1.65;
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .marquee-fade {
+        width: 40px;
+    }
+
+    .testi-card {
+        width: 260px;
+    }
+}

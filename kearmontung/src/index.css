@@ -1,0 +1,410 @@
+@font-face {
+  font-family: 'Matter';
+  src: url('/fonts/Matter-Light.woff2') format('woff2'),
+    url('/fonts/Matter-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matter';
+  src: url('/fonts/Matter-Regular.woff2') format('woff2'),
+    url('/fonts/Matter-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matter';
+  src: url('/fonts/Matter-Medium.woff2') format('woff2'),
+    url('/fonts/Matter-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matter';
+  src: url('/fonts/Matter-SemiBold.woff2') format('woff2'),
+    url('/fonts/Matter-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matter';
+  src: url('/fonts/Matter-Bold.woff2') format('woff2'),
+    url('/fonts/Matter-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matter';
+  src: url('/fonts/Matter-Heavy.woff2') format('woff2'),
+    url('/fonts/Matter-Heavy.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ========================================
+   CSS Variables & Base
+   ======================================== */
+
+:root {
+  /* Colors */
+  --black: #0a0a0a;
+  --black-light: #111111;
+  --black-card: #0f0f0f;
+  --orange: #FF6B00;
+  --orange-glow: #FF8C33;
+  --orange-dim: rgba(255, 107, 0, 0.15);
+  --white: #f5f5f5;
+  --white-dim: rgba(245, 245, 245, 0.7);
+  --white-muted: rgba(245, 245, 245, 0.4);
+  --grid-line: rgba(255, 255, 255, 0.08);
+  --grid-line-strong: rgba(255, 255, 255, 0.12);
+
+  /* Typography — Matter */
+  font-family: 'Matter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--white);
+  background-color: var(--black);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--black);
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   STRUCTURAL GRID SYSTEM
+   Full-edge lines like paper.design
+   ======================================== */
+
+.app::before,
+.app::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--grid-line);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.app::before {
+  left: calc((100vw - 1280px) / 2);
+}
+
+.app::after {
+  right: calc((100vw - 1280px) / 2);
+}
+
+@media (max-width: 1344px) {
+  .app::before {
+    left: 2rem;
+  }
+
+  .app::after {
+    right: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .app::before {
+    left: 1.25rem;
+  }
+
+  .app::after {
+    right: 1.25rem;
+  }
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Matter', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 600;
+}
+
+p {
+  color: var(--white-dim);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--orange);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--orange-glow);
+}
+
+/* ========================================
+   Section dividers — full-width horizontal lines
+   ======================================== */
+
+section {
+  position: relative;
+}
+
+section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--grid-line);
+}
+
+/* ========================================
+   Container
+   ======================================== */
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ========================================
+   Grid divider utilities
+   ======================================== */
+
+.grid-divider-v {
+  width: 1px;
+  background: var(--grid-line);
+  align-self: stretch;
+}
+
+.grid-divider-h {
+  height: 1px;
+  background: var(--grid-line);
+  width: 100%;
+}
+
+/* ========================================
+   Section label
+   ======================================== */
+
+.section-label {
+  font-family: 'Matter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  margin-bottom: 1rem;
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  border-radius: 4px;
+  background: rgba(255, 107, 0, 0.04);
+}
+
+/* ========================================
+   Button styles
+   ======================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: var(--orange);
+  color: var(--black);
+  font-family: 'Matter', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-primary:hover {
+  background: var(--orange-glow);
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: var(--orange);
+  font-family: 'Matter', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--orange);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-outline:hover {
+  background: var(--orange-dim);
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.15);
+}
+
+/* ========================================
+   Fade-in animation
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.fade-in-delay-1 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.fade-in-delay-2 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.fade-in-delay-3 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.fade-in-delay-4 {
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 0, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 0, 0.5);
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--black);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+}
